@@ -42,7 +42,7 @@ public class CuentasController {
     }
 
     @GetMapping("/cuentas/{id}")
-    public Cuenta fetchCuenta(Long cuentaId) {
+    public Cuenta fetchCuenta(@PathVariable("id") Long cuentaId) {
         return cuentaService.fetchCuenta(cuentaId);
     }
 

@@ -48,7 +48,9 @@ public class MovimientoServiceImpl implements MovimientoService {
 			throw new MovimientoException("Saldo insuficiente");
 		}
 		mov.setSaldo(mov.getValor().add(saldoAntes));
-		return movRepository.save(mov);
+		c.getMovimientos().add(mov);
+		cuentaRepository.save(c);
+		return c.getMovimientos().get(c.getMovimientos().size() - 1);
 	}
 
 	@Override
