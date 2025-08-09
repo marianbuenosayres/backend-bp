@@ -1,0 +1,20 @@
+server:
+  port: 8082
+
+backend.bp1.url: ${BP1_BASE_URL}
+# H2 Database
+spring:
+  h2.console.enabled: true
+  datasource:
+    url: "jdbc:h2:mem:backendbp1app"
+    driverClassName: "org.h2.Driver"
+    username: "sa"
+    password: "password"
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+      #    properties:
+      #      javax.persistence.schema-generation.create-source: metadata
+      #      javax.persistence.schema-generation.scripts.action: create
+      #      javax.persistence.schema-generation.scripts.create-target: BaseDatos.sql
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVER}
