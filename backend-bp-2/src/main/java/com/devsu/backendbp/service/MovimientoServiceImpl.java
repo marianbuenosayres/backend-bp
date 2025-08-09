@@ -1,6 +1,7 @@
 package com.devsu.backendbp.service;
 
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -28,11 +29,15 @@ public class MovimientoServiceImpl implements MovimientoService {
 		if (mov.getNumeroCuenta() == null ) {
 			throw new MovimientoException("Movimiento debe tener un numero de cuenta asociada");
 		}
+		mov.setFecha(new Date());
 		if (mov.getValor() == null) {
 			throw new MovimientoException("Movimiento debe tener un valor positivo o negativo");
 		}
 		if (mov.getValor().doubleValue() > -0.01 && mov.getValor().doubleValue() < 0.01) {
 			throw new MovimientoException("Movimiento debe tener un valor positivo o negativo");
+		}
+		if ("Retiro".equalsIgnoreCase(mov.getTipoMovimiento())) {
+			mov.setValor(mov.getValor().multiply(BigDecimal.valueOf(-1)));
 		}
 		Cuenta c = cuentaRepository.findByNumeroCuenta(mov.getNumeroCuenta());
 		if (c == null) {
