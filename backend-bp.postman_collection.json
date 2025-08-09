@@ -329,14 +329,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:8082/cuenta/2",
+					"raw": "http://localhost:8082/cuentas/2",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "8082",
 					"path": [
-						"cuenta",
+						"cuentas",
 						"2"
 					]
 				}
