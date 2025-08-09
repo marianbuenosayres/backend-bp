@@ -52,6 +52,11 @@ public class MovimientoServiceImpl implements MovimientoService {
 	}
 
 	@Override
+	public Movimiento fetchMovimiento(Long movId) {
+		return movRepository.findById(movId).orElse(null);
+	}
+	
+	@Override
 	public Movimiento updateMovimiento(Movimiento movimiento, Long movId) {
 		Optional<Movimiento> omDB = movRepository.findById(movId);
 		if (omDB.isEmpty()) {

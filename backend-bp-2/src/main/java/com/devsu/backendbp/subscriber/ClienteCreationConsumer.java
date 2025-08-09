@@ -15,9 +15,9 @@ public class ClienteCreationConsumer {
 
 	private Set<Long> availableClienteIds = new ConcurrentSkipListSet<>();
 	
-	@KafkaListener(topics = "clientdata")
+	@KafkaListener(topics = "clientdata", autoStartup = "true", groupId = "backend-bp-2")
 	public void listenWithHeaders(@Payload String message) {
-		log.info("SENDING MESSAGE " + message);
+		log.info("RECEIVING PAYLOAD " + message);
 		if (message.startsWith("CREATED:")) {
 			String sClienteId = message.replace("CREATED:", "");
 			availableClienteIds.add(Long.valueOf(sClienteId));

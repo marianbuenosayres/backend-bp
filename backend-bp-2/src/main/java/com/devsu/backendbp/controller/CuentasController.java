@@ -41,6 +41,11 @@ public class CuentasController {
         return cuentaService.fetchCuentaList();
     }
 
+    @GetMapping("/cuentas/{id}")
+    public Cuenta fetchCuenta(Long cuentaId) {
+        return cuentaService.fetchCuenta(cuentaId);
+    }
+
     @PutMapping("/cuentas/{id}")
     @PatchMapping("/cuentas/{id}")
     public ResponseEntity<String> updateCuenta(@RequestBody Cuenta cuenta, @PathVariable("id") Long cuentaId) {

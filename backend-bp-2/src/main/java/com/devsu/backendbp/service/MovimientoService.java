@@ -14,4 +14,6 @@ public interface MovimientoService {
 	
 	Movimiento updateMovimiento(Movimiento mov, Long movimientoId);
 
+	Movimiento fetchMovimiento(Long movId);
+
 }

@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.devsu.backendbp.model.Cliente;
+import com.devsu.backendbp.publisher.ClienteCreationPublisher;
 import com.devsu.backendbp.repository.ClienteRepository;
 
 import lombok.extern.slf4j.Slf4j;
@@ -21,15 +22,25 @@ public class ClienteServiceImpl implements ClienteService {
 
 	@Autowired
 	private ClienteRepository clienteRepository;
+	@Autowired
+	private Optional<ClienteCreationPublisher> publisher;
 	
 	@Override
 	public Cliente saveCliente(Cliente cliente) {
-		return clienteRepository.save(cliente);
+		Cliente savedCliente = clienteRepository.save(cliente);
+		if (publisher.isPresent())
+			publisher.get().onClienteCreation(savedCliente);
+		return savedCliente;
 	}
 	
 	@Override
 	public List<Cliente> fetchClienteList() {
 		return (List<Cliente>) clienteRepository.findAll();
+	}
+	
+	@Override
+	public Cliente fetchCliente(Long clienteId) {
+		return clienteRepository.findById(clienteId).orElse(null);
 	}
 
 	@Override
@@ -81,6 +92,13 @@ public class ClienteServiceImpl implements ClienteService {
 	
 	@Override
 	public void deleteClienteById(Long clienteId) {
-		clienteRepository.deleteById(clienteId);
+		Optional<Cliente> dbCliente = clienteRepository.findById(clienteId);
+		if (dbCliente.isPresent()) {
+			clienteRepository.deleteById(clienteId);
+			if (publisher.isPresent()) {
+				publisher.get().onClienteDeletion(dbCliente.get());
+			}
+		}
+		
 	}
 }

@@ -30,7 +30,7 @@ public class CuentaServiceImpl implements CuentaService {
 	public Cuenta saveCuenta(Cuenta cuenta) throws CuentaException {
 		if (cuenta.getClienteId() == null) {
 			throw new CuentaException("Debe especificar un cliente para la cuenta");
-		} else if (clienteConsumer.clienteIdExists(cuenta.getClienteId())) {
+		} else if (!clienteConsumer.clienteIdExists(cuenta.getClienteId())) {
 			throw new CuentaException("El cliente especificado no existe");
 		}
 		return cuentaRepository.save(cuenta);
@@ -39,6 +39,11 @@ public class CuentaServiceImpl implements CuentaService {
 	@Override
 	public List<Cuenta> fetchCuentaList() {
 		return (List<Cuenta>) cuentaRepository.findAll();
+	}
+	
+	@Override
+	public Cuenta fetchCuenta(Long cuentaId) {
+		return cuentaRepository.findById(cuentaId).orElse(null);
 	}
 	
 	@Override
@@ -99,7 +104,7 @@ public class CuentaServiceImpl implements CuentaService {
         	cDB.setEstado(cuenta.getEstado());
         }
         if (Objects.nonNull(cuenta.getClienteId())) {
-        	if (clienteConsumer.clienteIdExists(cuenta.getClienteId())) {
+        	if (!clienteConsumer.clienteIdExists(cuenta.getClienteId())) {
         		cDB.setClienteId(cuenta.getClienteId());
         	} else {
         		throw new CuentaException("El cliente especificado no existe");

@@ -32,6 +32,11 @@ public class ClientesController {
     public List<Cliente> fetchClienteList() {
         return clienteService.fetchClienteList();
     }
+    
+    @GetMapping("/clientes/{id}")
+    public Cliente fetchClienteList(@PathVariable("id") Long clienteId) {
+        return clienteService.fetchCliente(clienteId);
+    }
 
     @PutMapping("/clientes/{id}")
     @PatchMapping("/clientes/{id}")

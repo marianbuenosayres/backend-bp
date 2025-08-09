@@ -13,4 +13,6 @@ public interface ClienteService {
 	Cliente updateCliente(Cliente cliente, Long clienteId);
 
 	void deleteClienteById(Long clienteId);
+
+	Cliente fetchCliente(Long clienteId);
 }

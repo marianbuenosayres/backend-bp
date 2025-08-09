@@ -18,4 +18,6 @@ public interface CuentaService {
 	List<Cuenta> fetchCuentasByClienteIdAndFechas(String clienteId, String fechas) throws CuentaException;
 
 	List<Cuenta> fetchCuentasByFechas(String fechas) throws CuentaException;
+
+	Cuenta fetchCuenta(Long cuentaId);
 }

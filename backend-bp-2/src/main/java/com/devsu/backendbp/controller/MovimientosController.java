@@ -44,6 +44,11 @@ public class MovimientosController {
         return movService.fetchMovimientoList();
     }
 
+    @GetMapping("/movimientos/{id}")
+    public Movimiento fetchMovimiento(Long movId) {
+        return movService.fetchMovimiento(movId);
+    }
+    
     @PutMapping("/movimientos/{id}")
     @PatchMapping("/movimientos/{id}")
     public Movimiento updateMovimiento(@RequestBody Movimiento movimiento, @PathVariable("id") Long movimientoId) {
