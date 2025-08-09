@@ -3,6 +3,7 @@ package com.devsu.backendbp.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,7 +37,9 @@ public class ReportesController {
     		} else {
     			throw new CuentaException("Parametro cliente o fechas debe ser pr");
     		}
-    		return new ResponseEntity<>(json, HttpStatus.OK);
+    		HttpHeaders headers = new HttpHeaders();
+    		headers.add("Content-Type", "application/json");
+    		return new ResponseEntity<>(json, headers, HttpStatus.OK);
     	} catch (CuentaException e) {
     		return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
     	} catch (Exception e) {
